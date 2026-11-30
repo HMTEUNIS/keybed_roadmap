@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="Keybed master roadmap: 500 clients in 24 months, $468k–$600k+ ARR, near-zero base stack overhead, and a 2% directory referral flywheel." />
+  <title>Keybed — Master Roadmap</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Crect x='5' y='7' width='5' height='18' fill='%23e7edf2'/%3E%3Crect x='11' y='7' width='5' height='18' fill='%23e7edf2'/%3E%3Crect x='17' y='7' width='5' height='18' fill='%23e7edf2'/%3E%3Crect x='23' y='7' width='4' height='18' fill='%23e7edf2'/%3E%3Crect x='8.5' y='7' width='3' height='10' fill='%23d7b07a'/%3E%3Crect x='14.5' y='7' width='3' height='10' fill='%23d7b07a'/%3E%3Crect x='20.5' y='7' width='3' height='10' fill='%23d7b07a'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #13171d;
+      --card-raise: #191e26;
+      --inset: #0e1217;
+      --line: #242b34;
+      --line-strong: #36404c;
+      --text: #e8eef3;
+      --muted: #93a0ae;
+      --faint: #667383;
+      --brass: #d7b07a;
+      --brass-soft: rgba(215, 176, 122, 0.12);
+      --p1: #6ddec0;
+      --p2: #e2b15a;
+      --p3: #9eb0ef;
+      --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1100px 420px at 8% -10%, rgba(215, 176, 122, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    button, input { font: inherit; color: inherit; }
+
+    ::selection { background: #3d3426; color: #fff; }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px 40px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+    }
+
+    .mark i {
+      display: block;
+      width: 3px;
+      height: 16px;
+      background: var(--text);
+      border-radius: 1px;
+    }
+
+    .mark i:nth-child(even) {
+      height: 10px;
+      background: var(--brass);
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .lede {
+      max-width: 68ch;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      background: var(--brass-soft);
+      border: 1px solid rgba(215, 176, 122, 0.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .overall {
+      min-width: 220px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px 15px;
+    }
+
+    .overall-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .overall-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      font-size: 0.95rem;
+    }
+
+    .meter {
+      height: 6px;
+      border-radius: 999px;
+      background: #090b0e;
+      overflow: hidden;
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: var(--brass);
+      transition: width 0.35s ease;
+    }
+
+    .overall-note {
+      margin-top: 8px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 16px 15px;
+      min-height: 128px;
+    }
+
+    .kpi-index {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    .kpi-value {
+      margin-top: 12px;
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 680;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .phase {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .phase.p1 { --tone: var(--p1); }
+    .phase.p2 { --tone: var(--p2); }
+    .phase.p3 { --tone: var(--p3); }
+
+    .phase:hover { background: var(--card-raise); }
+
+    .phase.is-active {
+      background: var(--card-raise);
+      border-color: var(--tone);
+    }
+
+    .phase-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tone);
+      background: color-mix(in srgb, var(--tone) 14%, transparent);
+      border-radius: 6px;
+      padding: 3px 7px;
+    }
+
+    .when {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.02em;
+    }
+
+    .phase-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .phase-target {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      min-height: 2.5em;
+    }
+
+    .phase-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--faint);
+    }
+
+    .phase.is-active .phase-meta { color: var(--muted); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 22px 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px 24px;
+      align-items: flex-start;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tone, var(--brass));
+    }
+
+    .panel h3 {
+      margin: 6px 0 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .goal {
+      max-width: 72ch;
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .target-line {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .reset {
+      flex: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .reset:hover { color: var(--text); border-color: var(--muted); }
+
+    .reset.is-armed {
+      color: #1a120c;
+      background: var(--brass);
+      border-color: var(--brass);
+    }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .track {
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 12px 10px;
+    }
+
+    .track-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      padding: 0 6px 10px;
+    }
+
+    .track-name {
+      margin: 3px 0 0;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .track-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tasks {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .task {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .task:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .task input {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      margin: 1px 0 0;
+      border: 1.5px solid #546170;
+      border-radius: 5px;
+      background: var(--card);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+    }
+
+    .task input:checked {
+      background: var(--tone, var(--p1));
+      border-color: var(--tone, var(--p1));
+    }
+
+    .task input:checked::after {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid #10211c;
+      border-bottom: 2px solid #10211c;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .task-text { font-size: 0.92rem; line-height: 1.4; }
+
+    .task.is-done .task-text {
+      color: var(--faint);
+      text-decoration: line-through;
+      text-decoration-color: rgba(102, 115, 131, 0.7);
+    }
+
+    .foot {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .strip-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-right: 4px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+
+    .colophon {
+      margin: 14px 2px 0;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    noscript {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--brass);
+    }
+
+    @media (max-width: 900px) {
+      .kpis, .timeline, .tracks { grid-template-columns: 1fr; }
+      .phase-target { min-height: 0; }
+      header { grid-template-columns: 1fr; }
+      .overall { max-width: 360px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(1120px, calc(100% - 20px)); padding-top: 22px; }
+      .panel { padding: 16px 14px 12px; }
+      .panel-head { flex-direction: column; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .meter > span { transition: none; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .kpi, .phase, .panel, .strip, .overall, .track {
+        background: #fff;
+        border-color: #ccc;
+        box-shadow: none;
+      }
+      .reset { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="brand">Keybed · Master Roadmap</span>
+        </div>
+        <h1>24 months to 500 creators who own their store.</h1>
+        <p class="lede">Turnkey, flat-rate storefront, licensing, and file delivery for independent audio software and instrument makers. Marketplaces take 10–50% and the buyer list. Keybed keeps the price flat, the base stack near zero, and the customer relationship with the creator.</p>
+        <div class="chips">
+          <span class="chip">$78–$79/mo flat</span>
+          <span class="chip">Founder-led TAM · no customer AI</span>
+          <span class="chip">Custom domain · BYO-Paddle · buyer emails</span>
+        </div>
+      </div>
+      <div class="overall">
+        <div class="overall-top">
+          <span class="mono">All phases</span>
+          <span class="overall-count" id="overallCount">0 / 0</span>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="overallFill"></span></div>
+        <div class="overall-note">Checkbox progress stays in this browser.</div>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="North star targets">
+      <article class="kpi">
+        <div class="kpi-index">01 · Clients</div>
+        <div class="kpi-value">500</div>
+        <div class="kpi-label">Active paying clients in 24 months</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-index">02 · ARR</div>
+        <div class="kpi-value">$468k–$600k+</div>
+        <div class="kpi-label">About $39,000+ MRR at the north star</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-index">03 · Overhead</div>
+        <div class="kpi-value">~$0</div>
+        <div class="kpi-label">Base stack before usage and Keygen</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-index">04 · Flywheel</div>
+        <div class="kpi-value">2%</div>
+        <div class="kpi-label">Directory referral only. 0% on direct sales</div>
+      </article>
+    </section>
+
+    <noscript>JavaScript is off, so phase tabs and saved checklists will not run. The north-star targets above still stand.</noscript>
+
+    <div class="timeline" id="timeline" role="tablist" aria-label="Roadmap phases"></div>
+    <section class="panel" id="panel" role="tabpanel" aria-live="polite"></section>
+
+    <footer class="foot">
+      <div class="strip">
+        <span class="strip-label">Revenue</span>
+        <span class="pill">Base $78–$79/mo</span>
+        <span class="pill">Usage tiers $200+/mo</span>
+        <span class="pill">Live onboarding $20</span>
+        <span class="pill">DFY migration + custom storefronts</span>
+      </div>
+      <div class="strip">
+        <span class="strip-label">Stack</span>
+        <span class="pill">Next.js on Vercel</span>
+        <span class="pill">Cloudflare Workers</span>
+        <span class="pill">D1 tenants + customers</span>
+        <span class="pill">R2 · $0 egress</span>
+        <span class="pill">Keygen.sh</span>
+        <span class="pill">BYO-Paddle MoR</span>
+      </div>
+      <p class="colophon">Edit phases and tasks in <code>ROADMAP_DATA</code> at the bottom of this file. Shipped items use <code>done: true</code>. Keep each task <code>id</code> stable so saved checks survive edits.</p>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "keybed_roadmap_checks_v1";
+    const PHASE_KEY = "keybed_roadmap_phase_v1";
+
+    let checks = readJSON(STORAGE_KEY, {});
+    let activePhaseId = localStorageSafe(PHASE_KEY) || "phase-1";
+    let resetArmed = false;
+    let resetTimer = 0;
+
+    const timelineEl = document.getElementById("timeline");
+    const panelEl = document.getElementById("panel");
+
+    timelineEl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-phase]");
+      if (!button) return;
+      activePhaseId = button.dataset.phase;
+      writeRaw(PHASE_KEY, activePhaseId);
+      resetArmed = false;
+      render();
+    });
+
+    panelEl.addEventListener("change", (event) => {
+      const input = event.target;
+      if (!input.matches || !input.matches("input[data-task]")) return;
+      checks[input.dataset.task] = input.checked;
+      writeJSON(STORAGE_KEY, checks);
+      render();
+    });
+
+    panelEl.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-reset]");
+      if (!button) return;
+      if (!resetArmed) {
+        resetArmed = true;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          resetArmed = false;
+          render();
+        }, 2800);
+        render();
+        return;
+      }
+      checks = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* private mode */ }
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      render();
+    });
+
+    function readJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function localStorageSafe(key) {
+      try { return localStorage.getItem(key); } catch (err) { return null; }
+    }
+
+    function writeJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* private mode */ }
+    }
+
+    function writeRaw(key, value) {
+      try { localStorage.setItem(key, value); } catch (err) { /* private mode */ }
+    }
+
+    function esc(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isDone(task) {
+      if (Object.prototype.hasOwnProperty.call(checks, task.id)) return !!checks[task.id];
+      return !!task.done;
+    }
+
+    function tally(tasks) {
+      const total = tasks.length;
+      const completed = tasks.filter(isDone).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+      return { completed, total, pct };
+    }
+
+    function phaseTasks(phase) {
+      return phase.tracks.flatMap((track) => track.tasks);
+    }
+
+    function render() {
+      if (!ROADMAP_DATA.some((phase) => phase.id === activePhaseId)) {
+        activePhaseId = ROADMAP_DATA[0].id;
+      }
+
+      const everything = ROADMAP_DATA.flatMap(phaseTasks);
+      const all = tally(everything);
+      document.getElementById("overallCount").textContent = all.completed + " / " + all.total;
+      document.getElementById("overallFill").style.width = all.pct + "%";
+
+      timelineEl.innerHTML = ROADMAP_DATA.map((phase) => {
+        const stats = tally(phaseTasks(phase));
+        const active = phase.id === activePhaseId;
+        return (
+          '<button class="phase ' + phase.tone + (active ? " is-active" : "") + '" role="tab" aria-selected="' + active + '" data-phase="' + esc(phase.id) + '">' +
+            '<div class="phase-top">' +
+              '<span class="badge">' + esc(phase.badge) + "</span>" +
+              '<span class="when">' + esc(phase.timeframe) + "</span>" +
+            "</div>" +
+            '<div class="phase-title">' + esc(phase.title) + "</div>" +
+            '<div class="phase-target">' + esc(phase.target) + "</div>" +
+            '<div class="phase-meta"><span>' + stats.completed + " / " + stats.total + '</span><span>' + stats.pct + "%</span></div>" +
+            '<div class="meter"><span data-fill="' + stats.pct + '"></span></div>' +
+          "</button>"
+        );
+      }).join("");
+
+      const phase = ROADMAP_DATA.find((item) => item.id === activePhaseId);
+      const stats = tally(phaseTasks(phase));
+      panelEl.className = "panel " + phase.tone;
+      panelEl.style.setProperty("--tone", toneColor(phase.tone));
+      panelEl.innerHTML =
+        '<div class="panel-head">' +
+          "<div>" +
+            '<div class="panel-kicker">' + esc(phase.badge) + " · " + stats.completed + " / " + stats.total + " · " + stats.pct + "%</div>" +
+            "<h3>" + esc(phase.title) + "</h3>" +
+            '<p class="goal">' + esc(phase.goal) + "</p>" +
+            '<div class="target-line">' + esc(phase.target) + "</div>" +
+          "</div>" +
+          '<button class="reset' + (resetArmed ? " is-armed" : "") + '" type="button" data-reset>' +
+            (resetArmed ? "Confirm reset" : "Reset progress") +
+          "</button>" +
+        "</div>" +
+        '<div class="tracks">' +
+          phase.tracks.map((track) => {
+            const trackStats = tally(track.tasks);
+            return (
+              '<section class="track">' +
+                '<div class="track-head">' +
+                  "<div>" +
+                    '<div class="mono">' + esc(track.code) + "</div>" +
+                    '<h4 class="track-name">' + esc(track.name) + "</h4>" +
+                  "</div>" +
+                  '<div class="track-count">' + trackStats.completed + " / " + trackStats.total + "</div>" +
+                "</div>" +
+                '<ul class="tasks">' +
+                  track.tasks.map((task) => {
+                    const done = isDone(task);
+                    return (
+                      '<li><label class="task' + (done ? " is-done" : "") + '">' +
+                        '<input type="checkbox" data-task="' + esc(task.id) + '"' + (done ? " checked" : "") + " />" +
+                        '<span class="task-text">' + esc(task.text) + "</span>" +
+                      "</label></li>"
+                    );
+                  }).join("") +
+                "</ul>" +
+              "</section>"
+            );
+          }).join("") +
+        "</div>";
+
+      requestAnimationFrame(() => {
+        document.querySelectorAll("[data-fill]").forEach((bar) => {
+          bar.style.width = bar.dataset.fill + "%";
+        });
+      });
+    }
+
+    function toneColor(tone) {
+      if (tone === "p2") return "#e2b15a";
+      if (tone === "p3") return "#9eb0ef";
+      return "#6ddec0";
+    }
+
+    // =========================================================================
+    // ROADMAP_DATA
+    // Add a phase, a track, or a task here. Each task id must stay unique.
+    // done: true marks a milestone shipped before any browser has saved state.
+    // Checkbox changes are stored in localStorage and win over done.
+    // =========================================================================
+    const ROADMAP_DATA = [
+      {
+        id: "phase-1",
+        tone: "p1",
+        badge: "Phase 1 · Beta",
+        timeframe: "Weeks 1–2 · Now",
+        title: "Beta Launch & Multi-Format SDKs",
+        target: "5–15 paying clients · $390–$1,170+ MRR",
+        goal: "Ship a zero-overhead MVP that supports the core indie audio formats on one backend, then land the first 5–15 paying creators.",
+        tracks: [
+          {
+            code: "Track A",
+            name: "Product & Engineering",
+            tasks: [
+              { id: "p1-storefront", text: "Finalize the default Next.js storefront template and minimal platform customization options.", done: false },
+              { id: "p1-d1", text: "Refactor Cloudflare D1 to unified tenants and customers tables, indexed by tenant_id.", done: false },
+              { id: "p1-refunds", text: "Wire the Paddle refund webhook to auto-suspend Keygen licenses so refunded users do not consume ALUs.", done: false },
+              { id: "p1-juce", text: "Finalize the JUCE (C++) licensing SDK and offline lease grace period.", done: true },
+              { id: "p1-cpp-wrapper", text: "Add a framework-agnostic header-only C/C++17 validation wrapper for Rust nih-plug, iPlug2, and DPF.", done: false },
+              { id: "p1-m4l", text: "Add a lightweight Max for Live (.amxd) JS / Node for Max validation snippet with local token caching.", done: false },
+              { id: "p1-serial-r2", text: "Add a Serial Pool CSV uploader for official NI Kontakt Player keys, plus direct presigned R2 download mode for Full Kontakt, Decent Sampler, and sample libraries.", done: false },
+              { id: "p1-video", text: "Support creator-embedded YouTube and Vimeo demo URLs on storefront product pages, with zero video hosting cost.", done: false }
+            ]
+          },
+          {
+            code: "Track B",
+            name: "Sales & B2B Go-To-Market",
+            tasks: [
+              { id: "p1-calculator", text: "Publish the public landing page with an interactive fee-comparison calculator: Keybed + Paddle vs. Gumroad vs. Plugin Boutique.", done: false },
+              { id: "p1-demo", text: "Launch a live demo storefront with a working test download and license-key flow.", done: false },
+              { id: "p1-onesheet", text: "Create the 1-page B2B Technical & Commercial Brief (one-sheet PDF).", done: false },
+              { id: "p1-outreach", text: "Build a target list of 30 active Gumroad, KVR, and M4L sellers and run TAM-style cold outreach to book 15-minute Google Meet demos.", done: false },
+              { id: "p1-founders", text: "Onboard the first 5–10 founding developers. Offer free white-glove setup to gather testimonials and expose friction.", done: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-2",
+        tone: "p2",
+        badge: "Phase 2 · Scale",
+        timeframe: "Months 2–6",
+        title: "Early Scale, Stripe Option & YouTube Discovery Engine",
+        target: "45–50 active clients · ~$3,510–$4,500+ MRR",
+        goal: "Turn onboarding into a paid stream, add optional Stripe processing, and launch the founder-curated Keybed YouTube discovery channel.",
+        tracks: [
+          {
+            code: "Track A",
+            name: "Product & Billing Expansion",
+            tasks: [
+              { id: "p2-stripe", text: "Add BYO-Stripe and/or Lemon Squeezy as an optional payment provider alongside BYO-Paddle.", done: false },
+              { id: "p2-compliance", text: "Auto-generate Merchant of Record compliance pages (Terms, Privacy, Refund Policy) to speed up client Paddle domain approvals.", done: false },
+              { id: "p2-badge", text: "Add a subtle “Storefront by Keybed” footer attribution badge on client stores for organic discovery.", done: false },
+              { id: "p2-tiers", text: "Automate usage-tier upgrades when a developer crosses 1,000 active licenses, into the $200/mo tier.", done: false }
+            ]
+          },
+          {
+            code: "Track B",
+            name: "Onboarding & YouTube Flywheel",
+            tasks: [
+              { id: "p2-docs", text: "Record self-serve video walkthroughs and written documentation for DNS, Paddle, and SDK setup.", done: false },
+              { id: "p2-paid-setup", text: "Transition live setup calls to the paid $20 one-time add-on, and promote Done-For-You migration packages.", done: false },
+              { id: "p2-youtube", text: "Launch the Keybed YouTube channel: founder-curated demos and “Best New Indie Plugins & M4L Devices” roundups, with zero UGC copyright liability.", done: false },
+              { id: "p2-yt-ref", text: "Track YouTube referral traffic (?ref=keybed_yt) to drive creator sales, ALU tier upgrades, and NFR review copies.", done: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: "phase-3",
+        tone: "p3",
+        badge: "Phase 3 · Flywheel",
+        timeframe: "Months 7–24",
+        title: "Network Effects & Keybed Discovery Marketplace",
+        target: "150 clients by month 12 → 500 by month 24 · $11.7k → $39,000+ MRR",
+        goal: "Solve indie discoverability by aggregating opted-in storefronts into a federated directory, with a 2% referral fee only on marketplace-driven sales.",
+        tracks: [
+          {
+            code: "Track A",
+            name: "Marketplace & Attribution",
+            tasks: [
+              { id: "p3-discover", text: "Launch the Keybed Discovery Marketplace at keybed.io/discover, pulling opted-in product catalogs straight from D1 so developers enter nothing extra.", done: false },
+              { id: "p3-attribution", text: "Build the referral attribution engine (?ref=keybed_directory plus a 30-day first-party cookie) that sends buyers to the developer’s own domain.", done: false },
+              { id: "p3-invoice", text: "Bill the 2% marketplace referral fee as an itemized line on the monthly Keybed invoice. Direct and social traffic stays at 0%.", done: false }
+            ]
+          },
+          {
+            code: "Track B",
+            name: "Operations & Media Scale",
+            tasks: [
+              { id: "p3-hire", text: "Hire and train a part-time technical onboarding specialist once live onboarding calls exceed 10 a week.", done: false },
+              { id: "p3-sponsors", text: "Monetize Keybed YouTube with direct audio-brand sponsorships and featured spotlight slots.", done: false },
+              { id: "p3-500", text: "Scale to 500 active paying clients across JUCE, Rust, Max for Live, Kontakt, and Decent Sampler creators.", done: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    render();
+  </script>
+</body>
+</html>
